@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VANTAGE FIT International Leads Analysis</title>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Source Sans Pro', sans-serif;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+        .slide {
+            width: 1280px;
+            min-height: 720px;
+            background-image: url('https://sfile.chatglm.cn/images-ppt/02a054968966.jpeg');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(255, 255, 255, 0.85);
+            z-index: 1;
+        }
+        .content {
+            position: relative;
+            z-index: 2;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+        .header {
+            margin-bottom: 20px;
+            border-bottom: 3px solid #1a73e8;
+            padding-bottom: 10px;
+        }
+        .title {
+            font-size: 48px;
+            font-weight: 700;
+            color: #1a73e8;
+            margin-bottom: 5px;
+        }
+        .subtitle {
+            font-size: 20px;
+            color: #5f6368;
+        }
+        .main-content {
+            display: flex;
+            flex-grow: 1;
+            gap: 20px;
+        }
+        .left-column {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .right-column {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .section {
+            background-color: rgba(255, 255, 255, 0.8);
+            border-radius: 8px;
+            padding: 15px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        .section-title {
+            font-size: 22px;
+            font-weight: 600;
+            color: #1a73e8;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        .section-title .material-icons {
+            margin-right: 8px;
+            font-size: 24px;
+        }
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+        .metric {
+            display: flex;
+            align-items: center;
+            padding: 8px;
+            border-radius: 6px;
+            background-color: rgba(26, 115, 232, 0.05);
+        }
+        .metric-value {
+            font-size: 24px;
+            font-weight: 700;
+            margin-right: 10px;
+        }
+        .metric-label {
+            font-size: 16px;
+        }
+        .metric-status {
+            margin-left: auto;
+            font-size: 18px;
+        }
+        .funnel {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .funnel-stage {
+            display: flex;
+            align-items: center;
+            padding: 8px 12px;
+            border-radius: 6px;
+            background-color: rgba(26, 115, 232, 0.1);
+            position: relative;
+        }
+        .funnel-stage::after {
+            content: "";
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 8px solid transparent;
+            border-right: 8px solid transparent;
+            border-top: 8px solid rgba(26, 115, 232, 0.1);
+        }
+        .funnel-stage:last-child::after {
+            display: none;
+        }
+        .funnel-count {
+            font-size: 22px;
+            font-weight: 700;
+            margin-right: 15px;
+            color: #1a73e8;
+        }
+        .funnel-label {
+            font-size: 16px;
+        }
+        .funnel-note {
+            margin-left: auto;
+            font-size: 14px;
+            color: #d93025;
+            font-weight: 600;
+        }
+        .insights {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .insight {
+            display: flex;
+            align-items: flex-start;
+            padding: 8px;
+            border-radius: 6px;
+        }
+        .insight.good {
+            background-color: rgba(52, 168, 83, 0.1);
+        }
+        .insight.bad {
+            background-color: rgba(234, 67, 53, 0.1);
+        }
+        .insight-icon {
+            font-size: 24px;
+            margin-right: 10px;
+        }
+        .insight.good .insight-icon {
+            color: #34a853;
+        }
+        .insight.bad .insight-icon {
+            color: #ea4335;
+        }
+        .insight-text {
+            font-size: 16px;
+        }
+        .recommendations {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .recommendation {
+            display: flex;
+            align-items: flex-start;
+            padding: 8px;
+            border-radius: 6px;
+            background-color: rgba(26, 115, 232, 0.05);
+        }
+        .priority {
+            font-size: 20px;
+            margin-right: 10px;
+        }
+        .priority.p0 {
+            color: #ea4335;
+        }
+        .priority.p1 {
+            color: #fbbc04;
+        }
+        .recommendation-text {
+            font-size: 16px;
+        }
+        .bottom-line {
+            background-color: rgba(26, 115, 232, 0.1);
+            border-left: 4px solid #1a73e8;
+            padding: 15px;
+            border-radius: 0 6px 6px 0;
+            font-size: 18px;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+        .highlight {
+            color: #1a73e8;
+            font-weight: 700;
+        }
+        .critical {
+            color: #ea4335;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide">
+        <div class="overlay"></div>
+        <div class="content">
+            <div class="header">
+                <div class="title">VANTAGE FIT International Leads Analysis</div>
+               
+            </div>
+            
+            <div class="main-content">
+                <div class="left-column">
+                    <div class="section">
+                        <div class="section-title">
+                            <i class="material-icons">analytics</i>KEY METRICS
+                        </div>
+                        <div class="metrics-grid">
+                            <div class="metric">
+                                <div class="metric-value">38</div>
+                                <div class="metric-label">Total Leads</div>
+                                <div class="metric-status">⚠️</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-value">47.4%</div>
+                                <div class="metric-label">Demo Conversion</div>
+                                <div class="metric-status">✓</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-value">0</div>
+                                <div class="metric-label">Closed Deals</div>
+                                <div class="metric-status">🚨</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-value">50%</div>
+                                <div class="metric-label">Post-Pricing Ghost</div>
+                                <div class="metric-status">🚨</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-value">39.5%</div>
+                                <div class="metric-label">No Communication</div>
+                                <div class="metric-status">⚠️</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-value">17</div>
+                                <div class="metric-label">Countries Reached</div>
+                                <div class="metric-status">✓</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="section">
+                        <div class="section-title">
+                            <i class="material-icons">filter_alt</i>THE BROKEN FUNNEL
+                        </div>
+                        <div class="funnel">
+                            <div class="funnel-stage">
+                                <div class="funnel-count">38</div>
+                                <div class="funnel-label">Leads Generated</div>
+                            </div>
+                            <div class="funnel-stage">
+                                <div class="funnel-count">23</div>
+                                <div class="funnel-label">First Contact Made</div>
+                                <div class="funnel-note">39% lost</div>
+                            </div>
+                            <div class="funnel-stage">
+                                <div class="funnel-count">18</div>
+                                <div class="funnel-label">Demo Delivered</div>
+                            </div>
+                            <div class="funnel-stage">
+                                <div class="funnel-count">~12</div>
+                                <div class="funnel-label">Pricing Shared</div>
+                            </div>
+                            <div class="funnel-stage">
+                                <div class="funnel-count">2</div>
+                                <div class="funnel-label">Trial Started</div>
+                            </div>
+                            <div class="funnel-stage">
+                                <div class="funnel-count">0</div>
+                                <div class="funnel-label">Closed Won</div>
+                                <div class="funnel-note">🚨 ZERO</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="right-column">
+                    <div class="section">
+                        <div class="section-title">
+                            <i class="material-icons">insights</i>KEY INSIGHTS
+                        </div>
+                        <div class="insights">
+                            <div class="insight good">
+                                <div class="insight-icon">✓</div>
+                                <div class="insight-text">
+                                    <strong>Strong Brand Discovery:</strong> 68% of leads from organic search
+                                </div>
+                            </div>
+                            <div class="insight good">
+                                <div class="insight-icon">✓</div>
+                                <div class="insight-text">
+                                    <strong>Geographic Diversification:</strong> 17 countries across 4 continents
+                                </div>
+                            </div>
+                            <div class="insight good">
+                                <div class="insight-icon">✓</div>
+                                <div class="insight-text">
+                                    <strong>Enterprise Interest:</strong> Major brands engaged (Decathlon, Bechtel, Levi's)
+                                </div>
+                            </div>
+                            <div class="insight bad">
+                                <div class="insight-icon">✗</div>
+                                <div class="insight-text">
+                                    <strong>Zero Confirmed Conversions:</strong> All 38 leads ended in abandonment
+                                </div>
+                            </div>
+                            <div class="insight bad">
+                                <div class="insight-icon">✗</div>
+                                <div class="insight-text">
+                                    <strong>Pricing is the Killer:</strong> 50% ghost rate after pricing shared
+                                </div>
+                            </div>
+                            <div class="insight bad">
+                                <div class="insight-icon">✗</div>
+                                <div class="insight-text">
+                                    <strong>39.5% Never Contacted:</strong> Including high-value targets like Henkel
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="section">
+                        <div class="section-title">
+                            <i class="material-icons">lightbulb</i>STRATEGIC RECOMMENDATIONS
+                        </div>
+                        <div class="recommendations">
+                            <div class="recommendation">
+                                <div class="priority p0">🔴</div>
+                                <div class="recommendation-text">
+                                    <strong>P0:</strong> Audit pricing strategy for LATAM markets
+                                </div>
+                            </div>
+                            <div class="recommendation">
+                                <div class="priority p0">🔴</div>
+                                <div class="recommendation-text">
+                                    <strong>P0:</strong> Implement same-day response SLA for all leads
+                                </div>
+                            </div>
+                            <div class="recommendation">
+                                <div class="priority p1">🟠</div>
+                                <div class="recommendation-text">
+                                    <strong>P1:</strong> Build post-pricing follow-up sequence
+                                </div>
+                            </div>
+                            <div class="recommendation">
+                                <div class="priority p1">🟠</div>
+                                <div class="recommendation-text">
+                                    <strong>P1:</strong> Create ROI calculator to justify pricing
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                 
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
